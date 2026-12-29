@@ -1,6 +1,12 @@
 @echo off
 setlocal
 title Clawd Office - o'rnatish
+if not exist "%~dp0clawd-office-2.0.0.vsix" (
+  echo clawd-office-2.0.0.vsix bu papkada topilmadi.
+  echo Clawd-Office-2.0.0.zip ni shu yerdan yuklab oling, papkaga oching va qayta urining:
+  echo https://github.com/otabek-011/Clawd-Office/releases/latest
+  goto end
+)
 set "CODE="
 if exist "%LOCALAPPDATA%\Programs\Microsoft VS Code\bin\code.cmd" set "CODE=%LOCALAPPDATA%\Programs\Microsoft VS Code\bin\code.cmd"
 if not defined CODE if exist "%ProgramFiles%\Microsoft VS Code\bin\code.cmd" set "CODE=%ProgramFiles%\Microsoft VS Code\bin\code.cmd"

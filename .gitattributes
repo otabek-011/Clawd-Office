@@ -8,3 +8,7 @@
 
 # VS Code extension package
 *.vsix binary
+
+# Windows opens these
+*.bat text eol=crlf
+ornatish/*.txt text eol=crlf
