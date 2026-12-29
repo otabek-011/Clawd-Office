@@ -1,9 +1,9 @@
 @echo off
 setlocal
 title Clawd Office - o'rnatish
-if not exist "%~dp0clawd-office-2.0.0.vsix" (
-  echo clawd-office-2.0.0.vsix bu papkada topilmadi.
-  echo Clawd-Office-2.0.0.zip ni shu yerdan yuklab oling, papkaga oching va qayta urining:
+if not exist "%~dp0clawd-office-2.1.0.vsix" (
+  echo clawd-office-2.1.0.vsix bu papkada topilmadi.
+  echo Clawd-Office-2.1.0.zip ni shu yerdan yuklab oling, papkaga oching va qayta urining:
   echo https://github.com/otabek-011/Clawd-Office/releases/latest
   goto end
 )
@@ -24,7 +24,7 @@ if errorlevel 2 goto end
 call "%CODE%" --uninstall-extension pablodelucca.pixel-agents %*
 :install
 echo Clawd Office o'rnatilmoqda...
-call "%CODE%" --install-extension "%~dp0clawd-office-2.0.0.vsix" --force %*
+call "%CODE%" --install-extension "%~dp0clawd-office-2.1.0.vsix" --force %*
 if errorlevel 1 (
   echo O'rnatib bo'lmadi. Yuqoridagi xabarni o'qing.
   goto end

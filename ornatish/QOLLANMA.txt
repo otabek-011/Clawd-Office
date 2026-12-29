@@ -28,6 +28,10 @@ JAMOA
 
   "Kasb tanlash" orqali mutaxassisning o'zi bilan ham gaplashsa bo'ladi.
 
+JAMOA SUHBATI
+  Chap tomonda agentlarning o'zaro yozishmasi chiqadi: kim kimga ish berdi,
+  nima topdi va qanday hisobot qaytardi.
+
 BILIB QO'YING
   - Har bir Clawd Claude limitingizdan sarflaydi.
   - Settings > Agents > Permission Mode da "Skip" ni tanlamang:

@@ -2,7 +2,7 @@
   "name": "clawd-office",
   "displayName": "Clawd Office",
   "description": "Claude Code agentlari uchun piksel ofis: Clawd'lar jamoasi, boshqaruv paneli va chat (Pixel Agents asosida)",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "publisher": "otabek-011",
   "repository": {
     "type": "git",

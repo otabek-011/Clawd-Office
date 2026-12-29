@@ -1,5 +1,10 @@
 # Changelog
 
+## Clawd Office v2.1.0
+
+- Jamoa suhbati: chap tomonda agentlarning o'zaro haqiqiy yozishmasi (topshiriq, ish paytidagi xabarlar, hisobot).
+- Mutaxassislar ish davomida nima qilayotganini qisqa yozib boradi.
+
 ## Clawd Office v2.0.0
 
 Pixel Agents 1.7.0 asosida.

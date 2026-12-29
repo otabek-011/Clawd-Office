@@ -7,7 +7,8 @@ import { professionName } from './characters/professions.js';
 import { replayPalette } from './characters/profiles.js';
 import { CharactersView } from './characters/ui/CharactersView.js';
 import { ControlPanel } from './chat/ControlPanel.js';
-import { useControlPanelOpen } from './chat/useControlPanelOpen.js';
+import { TeamPanel } from './chat/TeamPanel.js';
+import { useControlPanelOpen, useTeamPanelOpen } from './chat/usePanelOpen.js';
 import { AgentCardBar } from './components/AgentCardBar.js';
 import { AgentEditUndoBar } from './components/AgentEditUndoBar.js';
 import { BottomToolbar } from './components/BottomToolbar.js';
@@ -207,6 +208,7 @@ function App() {
   const closeCharacters = useCallback(() => setIsCharactersOpen(false), []);
   const [isDebugMode, setIsDebugMode] = useState(false);
   const [controlPanelOpen, toggleControlPanel] = useControlPanelOpen();
+  const [teamPanelOpen, toggleTeamPanel] = useTeamPanelOpen();
 
   // Mobile shell (phones, touch tablets): office and terminal as sliding
   // full-screen pages with the cards in a bottom bar. Desktop keeps the
@@ -1003,6 +1005,14 @@ function App() {
               worktrees={officeReadOnly ? undefined : worktreesListing}
               onSearch={setConversationSearch}
               onAddDirectory={officeReadOnly ? undefined : directoryEditor.add}
+            />
+          )}
+
+          {!officeReadOnly && !introShowing && (
+            <TeamPanel
+              open={teamPanelOpen}
+              onToggle={toggleTeamPanel}
+              getAppearance={terminalDrawer.getAppearance}
             />
           )}
 

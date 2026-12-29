@@ -17,11 +17,12 @@ import * as os from 'os';
 import * as path from 'path';
 
 import { isRecord } from '../../core/src/isRecord.js';
-import type { ChatEntry, ChatLog, ChatSendResult } from '../../core/src/messages.js';
+import type { ChatEntry, ChatLog, ChatSendResult, TeamLog } from '../../core/src/messages.js';
 import type { HookProvider } from '../../core/src/provider.js';
 import type { AgentStateStore } from './agentStateStore.js';
 import { MESSAGE_SUBMIT_DELAY_MS } from './constants.js';
 import { pause } from './pause.js';
+import { TeamChat } from './teamChat.js';
 import { type AgentTerminals, PLAIN_INPUT_MODES, typeInto } from './terminal/agentTerminals.js';
 import { formatToolStatus } from './transcriptParser.js';
 import type { AgentState } from './types.js';
@@ -57,7 +58,7 @@ const REASONS = {
     'Matn terminalga yozildi, lekin yuborilmadi: shu payt savol ochildi. "Terminal" tugmasini bosib tekshiring.',
 } as const;
 
-type Send = (message: ChatLog | ChatSendResult) => void;
+type Send = (message: ChatLog | ChatSendResult | TeamLog) => void;
 
 /** Text records the CLI writes for itself, not words of the user. */
 const NOT_THE_USER = /^\s*<(local-command-|command-|system-reminder|task-notification|bash-)/;
@@ -199,6 +200,7 @@ export class OfficeChat {
   private readonly watches = new Map<object, Watch>();
   private readonly typing = new Map<number, Promise<unknown>>();
   private readonly joinedAt = new Map<number, number>();
+  private readonly team: TeamChat;
 
   constructor(
     private readonly store: AgentStateStore,
@@ -206,6 +208,7 @@ export class OfficeChat {
     private readonly provider: Pick<HookProvider, 'terminalInputModes'>,
     private readonly trusted: (cwd: string) => boolean = isTrustedFolder,
   ) {
+    this.team = new TeamChat(store);
     store.on('agentAdded', (id: number) => this.joinedAt.set(id, Date.now()));
     store.on('agentRemoved', (id: number) => this.joinedAt.delete(id));
   }
@@ -235,6 +238,9 @@ export class OfficeChat {
       case 'chatStop':
         if (typeof msg.id === 'number') void this.interrupt(msg.id).catch(() => undefined);
         return true;
+      case 'teamWatch':
+        this.team.watch(client, msg.on === true, send);
+        return true;
       default:
         return false;
     }
@@ -242,17 +248,23 @@ export class OfficeChat {
 
   /** The client left: stop following for it. */
   clientGone(client: object): void {
+    this.team.clientGone(client);
+    this.stopWatching(client);
+  }
+
+  private stopWatching(client: object): void {
     const watch = this.watches.get(client);
     if (watch) clearInterval(watch.timer);
     this.watches.delete(client);
   }
 
   dispose(): void {
-    for (const client of [...this.watches.keys()]) this.clientGone(client);
+    this.team.dispose();
+    for (const client of [...this.watches.keys()]) this.stopWatching(client);
   }
 
   private watch(client: object, id: number | null, send: Send): void {
-    this.clientGone(client);
+    this.stopWatching(client);
     if (id === null) return;
     let last = '';
     let reading = false;

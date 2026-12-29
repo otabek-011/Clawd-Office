@@ -30,6 +30,7 @@ export type ServerMessage =
   | AgentMessageShow
   | ChatLog
   | ChatSendResult
+  | TeamLog
   | LayoutPictureRequest
   | LayoutLoaded
   | AgentLayoutEditStatus
@@ -89,6 +90,7 @@ export type ClientMessage =
   | ChatWatch
   | ChatSend
   | ChatStop
+  | TeamWatch
   | CloseAgent
   | SaveAgentSeats
   | SaveLayout
@@ -337,6 +339,30 @@ export interface ChatSendResult {
   requestId: number;
   ok: boolean;
   reason?: string;
+}
+
+export interface TeamLog {
+  type: 'teamLog';
+  entries: TeamEntry[];
+  working: TeamWorking[];
+}
+
+export interface TeamEntry {
+  key: string;
+  agentId: number;
+  member: string;
+  byMember: boolean;
+  kind: TeamEntryKind;
+  at: string;
+  text: string;
+  title?: string;
+}
+
+export type TeamEntryKind = 'brief' | 'say' | 'report';
+
+export interface TeamWorking {
+  agentId: number;
+  member: string;
 }
 
 export interface LayoutPictureRequest {
@@ -1030,6 +1056,11 @@ export interface ChatSend {
 export interface ChatStop {
   type: 'chatStop';
   id: number;
+}
+
+export interface TeamWatch {
+  type: 'teamWatch';
+  on: boolean;
 }
 
 export interface CloseAgent {

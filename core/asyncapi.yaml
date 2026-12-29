@@ -109,6 +109,7 @@ components:
         # Office chat
         - $ref: '#/components/schemas/ChatLog'
         - $ref: '#/components/schemas/ChatSendResult'
+        - $ref: '#/components/schemas/TeamLog'
         # Layout
         - $ref: '#/components/schemas/LayoutPictureRequest'
         - $ref: '#/components/schemas/LayoutLoaded'
@@ -181,6 +182,7 @@ components:
         - $ref: '#/components/schemas/ChatWatch'
         - $ref: '#/components/schemas/ChatSend'
         - $ref: '#/components/schemas/ChatStop'
+        - $ref: '#/components/schemas/TeamWatch'
         - $ref: '#/components/schemas/CloseAgent'
         - $ref: '#/components/schemas/SaveAgentSeats'
         - $ref: '#/components/schemas/SaveLayout'
@@ -2455,6 +2457,77 @@ components:
           type: boolean
         reason:
           type: string
+
+    TeamEntry:
+      description: >-
+        One message between an agent of the office and a specialist it called,
+        read off the specialist's transcript.
+      type: object
+      additionalProperties: false
+      required: [key, agentId, member, byMember, kind, at, text]
+      properties:
+        key:
+          type: string
+        agentId:
+          type: integer
+          description: The agent that called the specialist.
+        member:
+          type: string
+          description: The specialist's id in the team.
+        byMember:
+          type: boolean
+          description: Whether the specialist wrote it (else the agent did).
+        kind:
+          $ref: '#/components/schemas/TeamEntryKind'
+        at:
+          type: string
+        text:
+          type: string
+        title:
+          type: string
+
+    TeamEntryKind:
+      type: string
+      enum: [brief, say, report]
+
+    TeamWorking:
+      description: A specialist at work, and the agent that called it.
+      type: object
+      additionalProperties: false
+      required: [agentId, member]
+      properties:
+        agentId:
+          type: integer
+        member:
+          type: string
+
+    TeamLog:
+      description: The team chat (its newest entries), at once and whenever it changes.
+      type: object
+      additionalProperties: false
+      required: [type, entries, working]
+      properties:
+        type:
+          const: teamLog
+        entries:
+          type: array
+          items:
+            $ref: '#/components/schemas/TeamEntry'
+        working:
+          type: array
+          items:
+            $ref: '#/components/schemas/TeamWorking'
+
+    TeamWatch:
+      description: Follow the team chat (`teamLog`), or stop.
+      type: object
+      additionalProperties: false
+      required: [type, on]
+      properties:
+        type:
+          const: teamWatch
+        on:
+          type: boolean
 
     ChatWatch:
       description: Follow an agent's conversation (`chatLog`); no id = stop following.
