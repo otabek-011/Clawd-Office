@@ -1,0 +1,48 @@
+CLAWD OFFICE - QO'LLANMA
+========================
+
+KERAK BO'LADI
+  1. VS Code (1.105 yoki yangiroq)
+  2. Claude Code, o'z hisobingiz bilan kirilgan holda
+
+O'RNATISH
+  1. ORNATISH.bat ustiga ikki marta bosing.
+  2. VS Code ochiq bo'lsa, hamma oynasini yopib qayta oching.
+
+ISHLATISH
+  1. File > Open Folder: loyihangiz papkasini oching.
+  2. Ctrl+Shift+P > Pixel Agents: Show Panel
+  3. O'ngdagi chatga yozib, Enter bosing. Bosh agent o'zi ochiladi.
+     Yangi qator: Shift+Enter
+     Claude papkaga ishonishingizni so'rasa, terminalda javob bering.
+
+JAMOA
+  Bosh agent       siz bilan gaplashadi, ishni taqsimlaydi
+  Dasturchi        kod yozadi va o'zgartiradi
+  Oshpaz           dasturni yig'adi va ishga tushiradi
+  Tadqiqotchi      internet va hujjatlardan ma'lumot topadi
+  Rassom           interfeys va dizayn
+  Kiberxavfsizlik  hujum qilib sinaydi, teshiklarni topadi
+  Shifokor         xatoning sababini topadi
+  Astronavt        katta, notanish kodni o'rganadi
+
+  "Kasb tanlash" orqali mutaxassisning o'zi bilan ham gaplashsa bo'ladi.
+
+BILIB QO'YING
+  - Har bir Clawd Claude limitingizdan sarflaydi.
+  - Settings > Agents > Permission Mode da "Skip" ni tanlamang:
+    u hech narsani so'ramasdan bajaradi.
+  - Kiberxavfsizlikka faqat o'zingizniki yoki ruxsat olingan tizimni bering.
+
+O'CHIRISH
+  VS Code > Extensions > Clawd Office > Uninstall
+
+MANBA KOD (o'zgartirmoqchi bo'lsangiz, Node.js 20+ kerak)
+  manba-kod papkasida:
+    npm ci --ignore-scripts
+    node esbuild.js --production
+    cd webview-ui
+    npx vite build
+
+Pixel Agents 1.7.0 asosida (MIT litsenziya, LICENSE.txt):
+https://github.com/pixel-agents-hq/pixel-agents
